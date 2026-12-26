@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DistillPro | Distillation Learning & Simulator</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d30;--panel2:#18263d;--line:#2a3b55;--text:#edf4ff;--muted:#9fb0c8;--cyan:#43d5e8;--blue:#5794ff;--green:#4bd49a;--amber:#ffc66d}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#09111e,#101c30);color:var(--text);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial}
+header{padding:26px max(5vw,20px);border-bottom:1px solid var(--line);background:#0b1526dd;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.brand{font-weight:850;font-size:1.5rem;letter-spacing:.08em}.brand span{color:var(--cyan)}.tag{color:var(--muted);font-size:.88rem}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:9px 14px;border-radius:9px;cursor:pointer;font-weight:650}.tab.active,.tab:hover{background:#17314a;color:var(--cyan);border-color:#34758b}
+main{max-width:1160px;margin:28px auto;padding:0 18px 50px}.hero{padding:24px;border:1px solid var(--line);border-radius:18px;background:radial-gradient(circle at 85% 20%,#16445a66,transparent 35%),var(--panel);display:flex;justify-content:space-between;gap:22px;align-items:center}.hero h1{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.12;margin:0 0 10px}.hero p{color:var(--muted);max-width:650px;margin:0}.pill{display:inline-block;color:var(--cyan);border:1px solid #2e7184;border-radius:30px;padding:5px 10px;font-size:.78rem;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:20px;min-width:0}.card h2,.card h3{margin:0 0 12px}.muted{color:var(--muted)}.small{font-size:.86rem;color:var(--muted)}
+label{display:block;color:#c9d8ed;font-size:.9rem;margin:12px 0 5px}input,select{width:100%;padding:11px 12px;border-radius:9px;border:1px solid var(--line);background:#0b1525;color:var(--text);font:inherit}input:focus,select:focus{outline:2px solid #318ba0;border-color:transparent}
+button.primary{background:linear-gradient(90deg,#167e99,#2766b9);border:0;color:white;padding:11px 17px;border-radius:9px;font-weight:750;cursor:pointer;margin-top:15px}button.primary:hover{filter:brightness(1.12)}
+.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}.metric{background:var(--panel2);border:1px solid var(--line);padding:13px;border-radius:11px}.metric strong{display:block;font-size:1.35rem;color:var(--cyan);font-variant-numeric:tabular-nums}.metric span{color:var(--muted);font-size:.8rem}
+.notice{padding:12px 14px;border-left:3px solid var(--amber);background:#352b1c66;color:#f5d9a9;border-radius:7px;margin-top:14px;font-size:.88rem}
+.diagram{background:#0b1525;border:1px solid var(--line);border-radius:12px;padding:10px;overflow:hidden}.diagram svg{width:100%;height:auto;display:block;max-height:380px}
+.section{display:none}.section.active{display:block}.lesson{margin:12px 0;padding:14px;background:var(--panel2);border-radius:10px;border:1px solid var(--line)}.lesson h3{margin:0 0 5px;color:var(--cyan)}
+.formula{font-family:ui-monospace,monospace;background:#091321;border:1px solid var(--line);padding:12px;border-radius:9px;overflow:auto;color:#b9e8f4}
+footer{text-align:center;color:var(--muted);padding:24px;border-top:1px solid var(--line)}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.hero{display:block}.hero .small{margin-top:16px}.metrics{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">DISTILL<span>PRO</span></div>
+  <div class="tag">Chemical Engineering • Learn · Calculate · Understand</div>
+  <nav>
+    <button class="tab active" data-tab="home">Overview</button>
+    <button class="tab" data-tab="simulator">Material Balance Simulator</button>
+    <button class="tab" data-tab="learn">Learn Distillation</button>
+  </nav>
+</header>
+<main>
+<section id="home" class="section active">
+  <div class="hero">
+    <div><span class="pill">BASIC STUDENT EDITION</span><h1>Understand the distillation column.</h1>
+    <p>Explore how a liquid mixture is separated using differences in volatility. Start with the fundamentals, then use the material-balance simulator to test your own values.</p></div>
+    <div class="small">Version 1.0<br>Runs locally in your browser<br>No account or installation required</div>
+  </div>
+  <div class="grid">
+    <div class="card"><h2>What you can do</h2>
+      <div class="lesson"><h3>01 · Learn</h3><div class="muted">Understand feed, distillate, bottoms, condenser, reboiler and reflux.</div></div>
+      <div class="lesson"><h3>02 · Calculate</h3><div class="muted">Calculate distillate and bottoms flow rates using total and component material balances.</div></div>
+      <div class="lesson"><h3>03 · Experiment</h3><div class="muted">Change feed rate and compositions and observe how product flow rates respond.</div></div>
+    </div>
+    <div class="card"><h2>Distillation column overview</h2>
+      <div class="diagram">
+      <svg viewBox="0 0 500 360" role="img" aria-label="Simplified distillation column process diagram">
+        <defs><linearGradient id="col" x1="0" x2="1"><stop stop-color="#234a68"/><stop offset=".5" stop-color="#5a91ad"/><stop offset="1" stop-color="#193b59"/></linearGradient></defs>
+        <rect x="205" y="42" width="90" height="255" rx="34" fill="url(#col)" stroke="#8ed9ed" stroke-width="2"/>
+        <g stroke="#c4eff7" stroke-width="2"><path d="M214 88h72M210 126h80M210 164h80M210 202h80M214 240h72"/></g>
+        <g fill="#eafaff" font-size="11"><text x="250" y="18" text-anchor="middle">Condenser</text><text x="250" y="337" text-anchor="middle">Reboiler</text></g>
+        <g stroke="#43d5e8" stroke-width="3" fill="none"><path d="M250 42V28H360V60"/><path d="M360 60h70"/><path d="M205 170H90"/><path d="M295 275v35h65"/><path d="M250 297v16"/></g>
+        <g stroke="#ffc66d" stroke-width="3" fill="none"><path d="M70 170h135"/><path d="M295 95h80v-35"/></g>
+        <g fill="#9fb0c8" font-size="12"><text x="370" y="48">Distillate</text><text x="20" y="155">Feed</text><text x="370" y="300">Bottoms</text><text x="250" y="185" text-anchor="middle" fill="#fff">TRAYS</text><text x="250" y="350" text-anchor="middle">Heat input</text></g>
+        <g fill="#43d5e8"><circle cx="360" cy="60" r="4"/><circle cx="90" cy="170" r="4"/></g>
+      </svg></div>
+      <p class="small">Simplified teaching diagram — actual plant piping and equipment arrangements vary.</p>
+    </div>
+  </div>
+</section>
+
+<section id="simulator" class="section">
+  <div class="hero"><div><span class="pill">INTERACTIVE CALCULATOR</span><h1>Binary distillation material balance</h1><p>Assume a steady-state column with one more-volatile component. Enter compositions as mole fractions (0 to 1).</p></div></div>
+  <div class="grid">
+    <div class="card">
+      <h2>Process inputs</h2>
+      <label for="feed">Feed flow rate, F (kmol/h)</label><input id="feed" type="number" min="0.0001" step="any" value="100">
+      <label for="zf">Feed mole fraction, zF</label><input id="zf" type="number" min="0" max="1" step="0.01" value="0.40">
+      <label for="xd">Distillate mole fraction, xD</label><input id="xd" type="number" min="0" max="1" step="0.01" value="0.90">
+      <label for="xb">Bottoms mole fraction, xB</label><input id="xb" type="number" min="0" max="1" step="0.01" value="0.10">
+      <button class="primary" id="calculate">Calculate material balance</button>
+      <div class="notice" id="message">Enter valid values. The feed composition must lie between the product compositions for this simple two-product balance.</div>
+    </div>
+    <div class="card">
+      <h2>Calculated results</h2>
+      <div class="metrics">
+        <div class="metric"><span>Distillate flow, D</span><strong id="dout">—</strong><span>kmol/h</span></div>
+        <div class="metric"><span>Bottoms flow, B</span><strong id="bout">—</strong><span>kmol/h</span></div>
+        <div class="metric"><span>Light component to distillate</span><strong id="recovery">—</strong><span>% of light component in feed</span></div>
+        <div class="metric"><span>Total balance error</span><strong id="error">—</strong><span>kmol/h</span></div>
+      </div>
+      <div class="lesson"><h3>Balance equations</h3>
+        <div class="formula">F = D + B</div><br>
+        <div class="formula">F zF = D xD + B xB</div><br>
+        <div class="formula">D = F (zF − xB) / (xD − xB)</div>
+      </div>
+      <p class="small">Values are calculated from overall and one-component balances.</p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:18px">
+    <h2>How to interpret the result</h2>
+    <p class="muted">D is the overhead product flow rate and B is the bottom product flow rate. The component recovery reports what fraction of the more-volatile component entering with the feed leaves in the distillate.</p>
+  </div>
+</section>
+
+<section id="learn" class="section">
+  <div class="hero"><div><span class="pill">LEARNING MODULE</span><h1>Distillation fundamentals</h1><p>Build the concepts before moving to detailed column design.</p></div></div>
+  <div class="grid">
+    <div class="card">
+      <h2>What is distillation?</h2>
+      <p class="muted">Distillation is a separation process in which components of a liquid mixture are separated based on differences in volatility. Vapour becomes richer in the more-volatile component, while the liquid becomes richer in the less-volatile component.</p>
+      <div class="lesson"><h3>Feed</h3><p class="muted">The mixture entering the column.</p></div>
+      <div class="lesson"><h3>Distillate</h3><p class="muted">The overhead product, generally richer in the more-volatile component.</p></div>
+      <div class="lesson"><h3>Bottoms</h3><p class="muted">The bottom product, generally richer in the less-volatile component.</p></div>
+    </div>
+    <div class="card">
+      <h2>Main equipment</h2>
+      <div class="lesson"><h3>Condenser</h3><p class="muted">Removes heat from overhead vapour and converts some or all of it into liquid.</p></div>
+      <div class="lesson"><h3>Reboiler</h3><p class="muted">Adds heat to the column bottom and generates rising vapour.</p></div>
+      <div class="lesson"><h3>Trays / Packing</h3><p class="muted">Provide contact area for vapour and liquid to exchange mass and approach equilibrium.</p></div>
+      <div class="lesson"><h3>Reflux</h3><p class="muted">Part of the condensed overhead liquid returned to the column to improve separation.</p></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:18px">
+    <h2>Important terms</h2>
+    <p><b>Relative volatility:</b> A measure of how readily one component vaporizes compared with another.</p>
+    <p><b>Theoretical stage:</b> An ideal contact stage where leaving vapour and liquid are in equilibrium.</p>
+    <p><b>Reflux ratio:</b> Ratio of liquid returned to the column to distillate product withdrawn (for the usual total-condenser definition).</p>
+    <div class="notice">This first version is an educational material-balance tool. It does not yet calculate vapour-liquid equilibrium, theoretical stages, column diameter, pressure drop or energy duty. Do not use it for plant operation or equipment design.</div>
+  </div>
+</section>
+</main>
+<footer>DistillPro · Basic Student Edition · Built for learning chemical engineering</footer>
+<script>
+const $ = id => document.getElementById(id);
+document.querySelectorAll('.tab').forEach(btn => btn.addEventListener('click', () => {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  btn.classList.add('active'); $(btn.dataset.tab).classList.add('active');
+}));
+function calculate(){
+  const F=Number($('feed').value), z=Number($('zf').value), xd=Number($('xd').value), xb=Number($('xb').value);
+  const msg=$('message');
+  const vals=[F,z,xd,xb];
+  if(vals.some(v=>!Number.isFinite(v)) || F<=0 || z<0 || z>1 || xd<0 || xd>1 || xb<0 || xb>1){
+    msg.textContent='Please enter a positive feed flow and mole fractions between 0 and 1.';
+    return;
+  }
+  if(Math.abs(xd-xb)<1e-10 || z<Math.min(xd,xb) || z>Math.max(xd,xb)){
+    msg.textContent='For this two-product balance, xD and xB must be different and zF must lie between xD and xB.';
+    return;
+  }
+  const D=F*(z-xb)/(xd-xb), B=F-D;
+  if(D<0 || B<0){
+    msg.textContent='These inputs produce a negative product flow. Check the feed and product compositions.';
+    return;
+  }
+  const recovery=(D*xd)/(F*z)*100;
+  const err=Math.abs(F-(D+B));
+  $('dout').textContent=D.toFixed(3);
+  $('bout').textContent=B.toFixed(3);
+  $('recovery').textContent=(z===0?'N/A':recovery.toFixed(2));
+  $('error').textContent=err.toExponential(2);
+  msg.textContent='Calculation successful. These results satisfy the total and more-volatile-component material balances.';
+}
+$('calculate').addEventListener('click',calculate);
+calculate();
+</script>
+</body>
+</html>
